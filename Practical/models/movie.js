@@ -1,6 +1,6 @@
 const mongoose = require("mongoose")
 
-const bookSchema = new mongoose.Schema({
+const movieSchema = new mongoose.Schema({
   title: { type: String, required: true },
   director: { type: String, required: true, unique: true },
   author: {String}
