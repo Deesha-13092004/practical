@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>movie Manager</title>
+</head>
+<body>
+  <h2>Add movie</h2>
+  <input id="title" placeholder="Title">
+  <input id="director" placeholder="director">
+  <input id="author" placeholder="Author">
+  <input id="genre" placeholder="genre">
+  <input id="rating" placeholder="rating">
+  <input id="duration" placeholder="duration">
+  <input id="releasedyear" placeholder="releasedyear">
+  <input id="language" placeholder="language">
+  <input id="createdAT" placeholder="createdAt">
+
+  <button onclick="addmovie()">Add</button>
+
+  <h2>movies</h2>
+  <ul id="list"></ul>
+
+  <script>
+    async function loadmovies() {
+      const res = await fetch("/api/movies")
+      const data = await res.json()
+      const list = document.getElementById("list")
+      list.innerHTML = ""
+      data.forEach(b => {
+        const li = document.createElement("li")
+        li.innerHTML = b.title + " - " + b.author + " ₹" + b.price +
+        ` <button onclick="deletemovie('${b._id}')">Delete</button>`
+        list.appendChild(li)
+      })
+    }
+
+    async function addmovie() {
+      await fetch("/api/movies", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: title.value,
+          director: director.value,
+          author: author.value,
+          genre: genre.value,
+          rating:rating.value,
+          duration: duration.value,
+          releasedyear: releasedyear.value,
+          language: language.value,
+          createdAt: createdAt.value,
+        })
+      })
+      loadmovies()
+    }
+
+    async function deletemovie(id) {
+      await fetch("/api/movies/" + id, { method: "DELETE" })
+      loadmovies()
+    }
+
+    loadmovies()
+  </script>
+</body>
+</html>
